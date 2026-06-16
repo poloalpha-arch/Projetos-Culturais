@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pós-Graduação em Gestão de Projetos Culturais | FETES + Polo Alpha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul-primario:#0a2540;
+    --azul-secundario:#1a5276;
+    --azul-destaque:#2c7bb6;
+    --azul-claro:#d4e6f1;
+    --dourado:#c9a227;
+    --dourado-claro:#f0e68c;
+    --branco:#ffffff;
+    --cinza-claro:#f5f7fa;
+    --cinza-medio:#8e9aaf;
+    --texto:#1f2937;
+    --texto-claro:#4b5563;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Montserrat',sans-serif;color:var(--texto);background:#fff;line-height:1.6;overflow-x:hidden;}
+  img{display:none;}
+  
+  /* ========== HERO ========== */
+  .hero{position:relative;background:linear-gradient(135deg,var(--azul-primario) 0%,var(--azul-secundario) 60%,var(--azul-destaque) 100%);color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 20px 40px;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-40%;left:-20%;width:80%;height:80%;background:rgba(255,255,255,0.03);border-radius:50%;pointer-events:none;}
+  .hero::after{content:'';position:absolute;bottom:-20%;right:-10%;width:50%;height:50%;background:rgba(201,162,39,0.08);border-radius:50%;pointer-events:none;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);padding:10px 22px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:28px;}
+  .hero-badge .dot{width:8px;height:8px;background:#4ade80;border-radius:50%;animation:pulse 1.5s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4.2rem);font-weight:700;line-height:1.15;margin-bottom:16px;max-width:900px;text-wrap:balance;}
+  .hero h1 span{color:var(--dourado);font-style:italic;}
+  .hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);font-weight:300;opacity:0.9;max-width:700px;margin-bottom:36px;line-height:1.6;}
+  .hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--dourado);color:var(--azul-primario);padding:16px 36px;border-radius:50px;font-weight:700;font-size:0.95rem;text-decoration:none;transition:all 0.3s ease;box-shadow:0 8px 30px rgba(201,162,39,0.4);letter-spacing:0.5px;}
+  .hero-cta:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,162,39,0.5);}
+  .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:24px;max-width:700px;width:100%;margin-top:48px;}
+  .stat-item{background:rgba(255,255,255,0.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:18px 14px;text-align:center;}
+  .stat-item .num{font-size:1.8rem;font-weight:800;color:var(--dourado);line-height:1;}
+  .stat-item .lbl{font-size:0.65rem;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;opacity:0.75;margin-top:6px;}
+  .hero-instituicao{margin-top:32px;font-size:0.75rem;opacity:0.6;letter-spacing:1.5px;text-transform:uppercase;}
+  .hero-scroll{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.5;animation:float 2s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-8px);}}
+  .scroll-line{width:1px;height:24px;background:rgba(255,255,255,0.4);}
+  .scroll-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.6);}
+  
+  /* ========== NAVBAR FLUTUANTE ========== */
+  .nav-float{position:fixed;bottom:20px;right:20px;z-index:999;}
+  .nav-float a{display:flex;align-items:center;justify-content:center;width:56px;height:56px;background:#25d366;color:#fff;border-radius:50%;box-shadow:0 4px 20px rgba(37,211,102,0.4);text-decoration:none;font-size:24px;transition:all 0.3s ease;}
+  .nav-float a:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.5);}
+  .nav-float span{position:absolute;right:68px;top:50%;transform:translateY(-50%);background:var(--azul-primario);color:#fff;padding:8px 14px;border-radius:8px;font-size:0.75rem;font-weight:600;white-space:nowrap;opacity:0;transition:all 0.3s ease;pointer-events:none;}
+  .nav-float a:hover + span{opacity:1;right:72px;}
+  
+  /* ========== SECTIONS BASE ========== */
+  .section{padding:80px 20px;max-width:1200px;margin:0 auto;}
+  .section-title{text-align:center;margin-bottom:56px;}
+  .section-title .eyebrow{font-size:0.75rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--dourado);margin-bottom:12px;}
+  .section-title h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--azul-primario);line-height:1.2;}
+  .section-title p{font-size:0.95rem;color:var(--texto-claro);max-width:600px;margin:14px auto 0;line-height:1.6;}
+  .separator{width:60px;height:3px;background:var(--dourado);margin:0 auto;border-radius:2px;}
+  
+  /* ========== DOR DO MERCADO ========== */
+  .dor{background:var(--cinza-claro);}
+  .dor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;}
+  .dor-card{background:#fff;border-radius:16px;padding:28px 24px;border:1px solid #e5e9f0;transition:all 0.3s ease;position:relative;overflow:hidden;}
+  .dor-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--azul-secundario),var(--azul-destaque));}
+  .dor-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(10,37,64,0.1);}
+  .dor-icon{width:48px;height:48px;border-radius:12px;background:var(--azul-claro);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+  .dor-card h3{font-size:0.95rem;font-weight:700;color:var(--azul-primario);margin-bottom:8px;}
+  .dor-card p{font-size:0.82rem;color:var(--texto-claro);line-height:1.5;}
+  
+  /* ========== PUBLICO-ALVO ========== */
+  .publico-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;}
+  .publico-card{background:linear-gradient(135deg,var(--azul-primario),var(--azul-secundario));color:#fff;border-radius:14px;padding:22px 16px;text-align:center;transition:all 0.3s ease;}
+  .publico-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 30px rgba(10,37,64,0.2);}
+  .publico-card .icon{font-size:28px;margin-bottom:10px;}
+  .publico-card h4{font-size:0.78rem;font-weight:600;letter-spacing:0.4px;line-height:1.3;}
+  
+  /* ========== O QUE VAI APRENDER ========== */
+  .aprender{background:var(--azul-primario);color:#fff;position:relative;overflow:hidden;}
+  .aprender .section-title h2{color:#fff;}
+  .aprender .section-title p{color:rgba(255,255,255,0.75);}
+  .aprender .eyebrow{color:var(--dourado);}
+  .aprender .separator{background:var(--dourado);}
+  .aprender-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+  .aprender-card{background:rgba(255,255,255,0.07);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:28px 24px;transition:all 0.3s ease;}
+  .aprender-card:hover{background:rgba(255,255,255,0.12);transform:translateY(-4px);}
+  .aprender-num{font-size:2.8rem;font-weight:800;color:var(--dourado);opacity:0.3;line-height:1;}
+  .aprender-card h3{font-size:1rem;font-weight:700;margin-top:10px;margin-bottom:10px;}
+  .aprender-card p{font-size:0.85rem;color:rgba(255,255,255,0.75);line-height:1.5;}
+  .aprender-quote{max-width:700px;margin:48px auto 0;text-align:center;}
+  .aprender-quote blockquote{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;opacity:0.9;line-height:1.5;}
+  .aprender-quote cite{font-size:0.8rem;font-style:normal;opacity:0.5;letter-spacing:1px;text-transform:uppercase;margin-top:12px;display:block;}
+  
+  /* ========== GRADE CURRICULAR ========== */
+  .grade-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:0.85rem;}
+  .grade-table th{background:var(--azul-primario);color:#fff;padding:14px 12px;text-align:left;font-weight:600;font-size:0.78rem;letter-spacing:0.5px;text-transform:uppercase;}
+  .grade-table td{padding:14px 12px;border-bottom:1px solid #e5e9f0;vertical-align:top;}
+  .grade-table tr:nth-child(even){background:var(--cinza-claro);}
+  .grade-table tr:hover{background:#e8f0fe;}
+  .grade-table .mod-num{font-weight:800;color:var(--dourado);font-size:0.9rem;}
+  .grade-table .docente{font-weight:600;color:var(--azul-secundario);}
+  .grade-table .data{font-size:0.78rem;color:var(--texto-claro);white-space:nowrap;}
+  .grade-table .workshop-row{background:var(--dourado-claro)!important;}
+  .grade-table .workshop-row td{font-weight:600;}
+  .workshop-label{display:inline-block;background:var(--dourado);color:var(--azul-primario);font-size:0.65rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.5px;}
+  
+  .cronograma-box{background:var(--cinza-claro);border-radius:16px;padding:28px;margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+  .cronograma-box .info-item{display:flex;align-items:center;gap:12px;}
+  .cronograma-box .info-icon{width:40px;height:40px;border-radius:10px;background:var(--azul-destaque);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .cronograma-box .info-label{font-size:0.7rem;font-weight:600;color:var(--cinza-medio);text-transform:uppercase;letter-spacing:0.8px;}
+  .cronograma-box .info-value{font-size:0.85rem;font-weight:700;color:var(--azul-primario);}
+  
+  /* ========== CORPO DOCENTE ========== */
+  .docentes{background:var(--cinza-claro);}
+  .docentes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+  .docente-card{background:#fff;border-radius:16px;padding:28px 24px;border:1px solid #e5e9f0;transition:all 0.3s ease;position:relative;}
+  .docente-card::before{content:'';position:absolute;top:0;left:24px;right:24px;height:3px;background:var(--dourado);border-radius:0 0 2px 2px;}
+  .docente-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(10,37,64,0.1);}
+  .docente-iniciais{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--azul-primario),var(--azul-destaque));color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;margin-bottom:14px;}
+  .docente-titulo{font-size:0.7rem;font-weight:700;color:var(--dourado);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+  .docente-card h3{font-size:1.05rem;font-weight:700;color:var(--azul-primario);margin-bottom:10px;}
+  .docente-card .disciplinas{font-size:0.8rem;color:var(--texto-claro);line-height:1.6;}
+  .docente-card .disciplinas strong{color:var(--azul-secundario);}
+  
+  /* ========== DIFERENCIAIS ========== */
+  .diferenciais-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .diferencial-card{background:linear-gradient(135deg,var(--azul-primario),var(--azul-secundario));color:#fff;border-radius:16px;padding:24px 20px;transition:all 0.3s ease;position:relative;overflow:hidden;}
+  .diferencial-card::after{content:'';position:absolute;bottom:-20px;right:-20px;width:60px;height:60px;background:rgba(201,162,39,0.15);border-radius:50%;}
+  .diferencial-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(10,37,64,0.2);}
+  .diferencial-card .dif-icon{font-size:28px;margin-bottom:12px;}
+  .diferencial-card h3{font-size:0.9rem;font-weight:700;margin-bottom:8px;}
+  .diferencial-card p{font-size:0.78rem;opacity:0.85;line-height:1.5;}
+  
+  /* ========== MERCADO DE ATUACAO ========== */
+  .mercado{background:var(--azul-primario);color:#fff;position:relative;overflow:hidden;}
+  .mercado .section-title h2{color:#fff;}
+  .mercado .eyebrow{color:var(--dourado);}
+  .mercado .separator{background:var(--dourado);}
+  .mercado-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;}
+  .mercado-card{background:rgba(255,255,255,0.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:20px 16px;text-align:center;transition:all 0.3s ease;}
+  .mercado-card:hover{background:rgba(255,255,255,0.15);transform:translateY(-3px);}
+  .mercado-card .icon{font-size:26px;margin-bottom:8px;}
+  .mercado-card h4{font-size:0.75rem;font-weight:600;letter-spacing:0.3px;}
+  
+  /* ========== PROVA SOCIAL ========== */
+  .prova-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+  .prova-card{text-align:center;padding:32px 20px;}
+  .prova-card .prova-icon{font-size:42px;margin-bottom:14px;}
+  .prova-card .prova-num{font-size:2.4rem;font-weight:800;color:var(--azul-primario);line-height:1;}
+  .prova-card .prova-label{font-size:0.75rem;font-weight:600;color:var(--texto-claro);text-transform:uppercase;letter-spacing:0.8px;margin-top:6px;}
+  .prova-destaque{background:linear-gradient(135deg,var(--azul-primario),var(--azul-secundario));color:#fff;border-radius:16px;padding:28px 24px;text-align:center;margin-top:32px;}
+  .prova-destaque .prova-icon{font-size:36px;margin-bottom:12px;}
+  .prova-destaque h3{font-size:1rem;font-weight:700;margin-bottom:10px;}
+  .prova-destaque p{font-size:0.85rem;opacity:0.85;margin-bottom:16px;}
+  .prova-destaque a{display:inline-flex;align-items:center;gap:8px;background:var(--dourado);color:var(--azul-primario);padding:12px 28px;border-radius:50px;font-weight:700;font-size:0.82rem;text-decoration:none;transition:all 0.3s ease;}
+  .prova-destaque a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(201,162,39,0.4);}
+  
+  /* ========== INVESTIMENTO ========== */
+  .investimento{background:var(--cinza-claro);}
+  .investimento-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:700px;margin:0 auto;}
+  .invest-card{background:#fff;border-radius:20px;padding:36px 28px;text-align:center;border:2px solid #e5e9f0;position:relative;transition:all 0.3s ease;}
+  .invest-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(10,37,64,0.1);}
+  .invest-card.destaque{border-color:var(--dourado);box-shadow:0 0 0 4px rgba(201,162,39,0.15);}
+  .invest-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--dourado);color:var(--azul-primario);padding:5px 18px;border-radius:20px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;}
+  .invest-card h3{font-size:0.85rem;font-weight:600;color:var(--cinza-medio);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;}
+  .invest-preco{font-size:2.6rem;font-weight:800;color:var(--azul-primario);line-height:1;}
+  .invest-preco span{font-size:0.85rem;font-weight:400;color:var(--texto-claro);display:block;margin-top:6px;}
+  .invest-divider{height:1px;background:var(--cinza-claro);margin:20px 0;}
+  .invest-list{font-size:0.82rem;color:var(--texto-claro);text-align:left;}
+  .invest-list li{list-style:none;margin-bottom:8px;display:flex;align-items:flex-start;gap:8px;}
+  .invest-list li::before{content:'✓';color:var(--dourado);font-weight:700;flex-shrink:0;}
+  .invest-card .cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--azul-primario);color:#fff;padding:14px 32px;border-radius:50px;font-weight:700;font-size:0.85rem;text-decoration:none;transition:all 0.3s ease;margin-top:20px;}
+  .invest-card .cta-btn:hover{background:var(--azul-secundario);transform:translateY(-2px);}
+  .invest-card.destaque .cta-btn{background:var(--dourado);color:var(--azul-primario);}
+  .invest-card.destaque .cta-btn:hover{background:var(--dourado-claro);}
+  
+  /* ========== CTA FINAL ========== */
+  .cta-final{background:linear-gradient(135deg,var(--azul-primario),var(--azul-secundario));color:#fff;text-align:center;position:relative;overflow:hidden;}
+  .cta-final::before{content:'';position:absolute;top:-50%;right:-30%;width:60%;height:60%;background:rgba(201,162,39,0.08);border-radius:50%;pointer-events:none;}
+  .cta-final .section-title h2{color:#fff;}
+  .cta-final .eyebrow{color:var(--dourado);}
+  .cta-final .separator{background:var(--dourado);}
+  .cta-final h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;}
+  .cta-final-sub{font-size:1rem;opacity:0.85;max-width:600px;margin:0 auto 36px;line-height:1.6;}
+  .cta-buttons{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+  .cta-btn-large{display:inline-flex;align-items:center;gap:10px;background:var(--dourado);color:var(--azul-primario);padding:16px 36px;border-radius:50px;font-weight:700;font-size:0.95rem;text-decoration:none;transition:all 0.3s ease;box-shadow:0 8px 30px rgba(201,162,39,0.4);}
+  .cta-btn-large:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,162,39,0.5);}
+  .cta-btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.4);padding:16px 36px;border-radius:50px;font-weight:700;font-size:0.95rem;text-decoration:none;transition:all 0.3s ease;}
+  .cta-btn-outline:hover{background:rgba(255,255,255,0.1);border-color:#fff;}
+  .cta-urgencia{margin-top:32px;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.2);padding:12px 24px;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.5px;}
+  .cta-urgencia .dot{width:8px;height:8px;background:#f87171;border-radius:50%;animation:pulse 1.5s infinite;}
+  .cta-contatos{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:900px;margin-left:auto;margin-right:auto;}
+  .cta-contato-item{background:rgba(255,255,255,0.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:16px 14px;text-align:center;}
+  .cta-contato-item .icon{font-size:20px;margin-bottom:6px;}
+  .cta-contato-item .label{font-size:0.65rem;font-weight:600;opacity:0.6;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;}
+  .cta-contato-item .value{font-size:0.82rem;font-weight:600;}
+  .cta-contato-item a{color:#fff;text-decoration:none;}
+  .cta-contato-item a:hover{color:var(--dourado);}
+  
+  /* ========== FOOTER ========== */
+  .footer{text-align:center;padding:28px 20px;font-size:0.75rem;color:var(--cinza-medio);background:var(--azul-primario);color:rgba(255,255,255,0.5);}
+  
+  /* ========== PRINT STYLES ========== */
+  @media print{
+    .nav-float,.hero-scroll{display:none!important;}
+    .hero{min-height:auto;padding:40px 20px;}
+    .section{padding:36px 20px;page-break-inside:avoid;}
+    .section:not(.hero){page-break-before:always;}
+    body{background:#fff!important;color:#000!important;}
+    .dor-card,.publico-card,.aprender-card,.docente-card,.diferencial-card,.mercado-card,.invest-card,.cta-contato-item{background:#fff!important;color:#000!important;border:1px solid #ccc!important;}
+    .hero{background:var(--azul-primario)!important;}
+    .cta-final,.aprender,.mercado{background:var(--azul-primario)!important;}
+    .aprender-card,.mercado-card{background:rgba(255,255,255,0.15)!important;border:1px solid rgba(255,255,255,0.3)!important;color:#fff!important;}
+    .aprender-card h3,.aprender-card p,.mercado-card h4{color:#fff!important;}
+    .cta-btn-large,.cta-btn-outline,.hero-cta,.cta-btn{background:var(--dourado)!important;color:#000!important;box-shadow:none!important;border:1px solid #000!important;}
+    a{text-decoration:none!important;color:inherit!important;}
+    .grade-table th{background:var(--azul-primario)!important;color:#fff!important;}
+  }
+  
+  /* ========== RESPONSIVE ========== */
+  @media(max-width:768px){
+    .hero{padding:50px 16px 30px;}
+    .hero-stats{gap:14px;}
+    .section{padding:48px 16px;}
+    .section-title{margin-bottom:36px;}
+    .grade-table{font-size:0.75rem;}
+    .grade-table th,.grade-table td{padding:10px 8px;}
+    .grade-table .data{white-space:normal;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR FLUTUANTE WHATSAPP -->
+<div class="nav-float">
+  <a href="https://wa.me/c/5511972425302" target="_blank">💬</a>
+  <span>Falar no WhatsApp</span>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero-badge">
+    <span class="dot"></span> Início Imediato — Vagas Abertas
+  </div>
+  <h1>Pós-Graduação em <span>Gestão de Projetos Culturais</span></h1>
+  <p class="hero-subtitle">Transforme ideias criativas em projetos culturais de impacto. A formação que une visão estratégica, produção artística e gestão eficiente para o mercado cultural e criativo.</p>
+  <a href="https://wa.me/c/5511972425302" class="hero-cta" target="_blank">Quero Fazer Minha Matrícula →</a>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="num">360h</div><div class="lbl">Carga Horária</div></div>
+    <div class="stat-item"><div class="num">EAD</div><div class="lbl">Modalidade</div></div>
+    <div class="stat-item"><div class="num">MEC</div><div class="lbl">Certificação</div></div>
+    <div class="stat-item"><div class="num">10.000+</div><div class="lbl">Alunos Formados</div></div>
+  </div>
+  <div class="hero-instituicao">FETES · Polo Alpha</div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ========== DOR DO MERCADO ========== -->
+<section class="section dor" id="dor">
+  <div class="section-title">
+    <div class="eyebrow">A Realidade do Setor</div>
+    <h2>Por Que Este Curso Existe?</h2>
+    <p>O mercado cultural brasileiro enfrenta desafios que só a profissionalização resolve.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <div class="dor-grid">
+    <div class="dor-card">
+      <div class="dor-icon">🎭</div>
+      <h3>Falta de Formação Estruturada</h3>
+      <p>A maioria dos profissionais atua na cultura sem base teórica em gestão, planejamento e captação de recursos.</p>
+    </div>
+    <div class="dor-card">
+      <div class="dor-icon">💰</div>
+      <h3>Dificuldade na Captação de Recursos</h3>
+      <p>Editais, leis de incentivo e patrocínios são ferramentas mal dominadas, deixando projetos sem financiamento.</p>
+    </div>
+    <div class="dor-card">
+      <div class="dor-icon">📉</div>
+      <h3>Baixa Profissionalização</h3>
+      <p>O setor cultural carece de gestores qualificados que entendam produção, financeiro e legislação.</p>
+    </div>
+    <div class="dor-card">
+      <div class="dor-icon">📋</div>
+      <h3>Projetos Sem Eficiência</h3>
+      <p>Falta de planejamento resulta em desperdício de recursos, prazos perdidos e baixo impacto social.</p>
+    </div>
+    <div class="dor-card">
+      <div class="dor-icon">🏛️</div>
+      <h3>Exigência Cada Vez Maior</h3>
+      <p>Governo, empresas e o público demandam projetos culturais com resultados mensuráveis e gestão profissional.</p>
+    </div>
+    <div class="dor-card">
+      <div class="dor-icon">🚀</div>
+      <h3>Economia Criativa em Ascensão</h3>
+      <p>O mercado cresce, mas faltam profissionais capacitados para liderar projetos criativos com sustentabilidade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PUBLICO-ALVO ========== -->
+<section class="section" id="publico">
+  <div class="section-title">
+    <div class="eyebrow">Para Quem é Este Curso</div>
+    <h2>Quem Deve Fazer Esta Pós-Graduação?</h2>
+    <p>Se você atua ou deseja atuar no setor cultural, esta formação é para você.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <div class="publico-grid">
+    <div class="publico-card"><div class="icon">🎬</div><h4>Produtores Culturais</h4></div>
+    <div class="publico-card"><div class="icon">🎨</div><h4>Artistas e Agentes Culturais</h4></div>
+    <div class="publico-card"><div class="icon">🤝</div><h4>Gestores de Projetos Sociais</h4></div>
+    <div class="publico-card"><div class="icon">📚</div><h4>Educadores e Professores de Artes</h4></div>
+    <div class="publico-card"><div class="icon">🎵</div><h4>Músicos, Atores e Dançarinos</h4></div>
+    <div class="publico-card"><div class="icon">🏢</div><h4>ONGs e Institutos Culturais</h4></div>
+    <div class="publico-card"><div class="icon">💡</div><h4>Empreendedores da Economia Criativa</h4></div>
+    <div class="publico-card"><div class="icon">🏛️</div><h4>Servidores Públicos da Cultura</h4></div>
+    <div class="publico-card"><div class="icon">🎯</div><h4>Interessados em Cultura</h4></div>
+  </div>
+</section>
+
+<!-- ========== O QUE VAI APRENDER ========== -->
+<section class="section aprender" id="aprender">
+  <div class="section-title">
+    <div class="eyebrow">Competências Desenvolvidas</div>
+    <h2>O Que Você Vai Aprender</h2>
+    <p>Competências práticas e diretas para a atuação profissional no mercado cultural.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <div class="aprender-grid">
+    <div class="aprender-card">
+      <div class="aprender-num">01</div>
+      <h3>Planejamento e Gestão de Projetos Culturais</h3>
+      <p>Aprenda a estruturar projetos desde a concepção até a execução, com cronogramas, orçamentos e indicadores de resultado.</p>
+    </div>
+    <div class="aprender-card">
+      <div class="aprender-num">02</div>
+      <h3>Captação de Recursos e Editais</h3>
+      <p>Domine leis de incentivo, patrocínios, editais públicos e estratégias de captação para viabilizar suas produções.</p>
+    </div>
+    <div class="aprender-card">
+      <div class="aprender-num">03</div>
+      <h3>Produção Cultural na Prática</h3>
+      <p>Desde a produção musical e fonográfica até a organização de eventos, shows, festivais e espetáculos.</p>
+    </div>
+    <div class="aprender-card">
+      <div class="aprender-num">04</div>
+      <h3>Economia Criativa e Sustentabilidade</h3>
+      <p>Compreenda modelos de negócio culturais, empreendedorismo criativo e estratégias para projetos financeiramente viáveis.</p>
+    </div>
+    <div class="aprender-card">
+      <div class="aprender-num">05</div>
+      <h3>Marketing Cultural e Divulgação</h3>
+      <p>Construa branding artístico, posicionamento, comunicação digital e gestão de redes sociais para projetos culturais.</p>
+    </div>
+    <div class="aprender-card">
+      <div class="aprender-num">06</div>
+      <h3>Legislação, Direitos Autorais e Prestação de Contas</h3>
+      <p>Entenda as normas que regulam a produção cultural, direitos autorais e como prestar contas com eficiência e segurança.</p>
+    </div>
+  </div>
+  <div class="aprender-quote">
+    <blockquote>"A cultura é o setor estratégico do desenvolvimento econômico e social. Quem sabe gerenciar projetos culturais transforma ideias em realidade."</blockquote>
+    <cite>— Doutorado e Especialização FETES</cite>
+  </div>
+</section>
+
+<!-- ========== GRADE CURRICULAR + CRONOGRAMA ========== -->
+<section class="section" id="grade">
+  <div class="section-title">
+    <div class="eyebrow">Grade Curricular Oficial</div>
+    <h2>Disciplinas e Cronograma</h2>
+    <p>Conteúdo baseado no cronograma acadêmico oficial da FETES · Polo Alpha.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <table class="grade-table">
+    <thead>
+      <tr>
+        <th style="width:50px">Nº</th>
+        <th>Disciplina</th>
+        <th style="width:110px">Data</th>
+        <th>Docente</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="workshop-row">
+        <td><span class="workshop-label">Workshop</span></td>
+        <td><strong>Música, Cultura e Mercado: Gestão Estratégica na Produção Cultural</strong> — Workshop de Abertura</td>
+        <td class="data">11/07/2026</td>
+        <td class="docente">Prof. Esp. Ábner Calil</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">1</span></td>
+        <td>Fundamentos da Gestão Cultural e Economia Criativa</td>
+        <td class="data">22/08/2026</td>
+        <td class="docente">Prof. Dr. Felipe Salles</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">2</span></td>
+        <td>Elaboração, Gestão e Captação de Recursos para Projetos Culturais</td>
+        <td class="data">19/09/2026</td>
+        <td class="docente">Prof. Dr. Alexandre Fritzen</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">3</span></td>
+        <td>Produção Musical, Fonográfica e Organização de Eventos</td>
+        <td class="data">17/10/2026</td>
+        <td class="docente">Prof. Dr. Alexandre Fritzen</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">4</span></td>
+        <td>Marketing Cultural, Comunicação Digital e Empreendedorismo Criativo</td>
+        <td class="data">21/11/2026</td>
+        <td class="docente">Prof. Dr. Lauro Pecktor</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">5</span></td>
+        <td>Gestão Financeira, Legislação Cultural e Direitos Autorais</td>
+        <td class="data">12/12/2026</td>
+        <td class="docente">Prof. Dr. Lauro Pecktor</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">6</span></td>
+        <td>Curadoria, Programação e Gestão de Espaços Culturais</td>
+        <td class="data">13/02/2027</td>
+        <td class="docente">Prof. Esp. Luiz Del Rey</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">7</span></td>
+        <td>Educação, Inclusão e Projetos Socioculturais</td>
+        <td class="data">13/03/2027</td>
+        <td class="docente">Prof. Dr. Lauro Pecktor</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">8</span></td>
+        <td>Metodologia da Pesquisa e Trabalho de Conclusão</td>
+        <td class="data">10/04/2027</td>
+        <td class="docente">Prof. Dr. Alexandre Fritzen</td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">9</span></td>
+        <td>Horas Complementares + Artigo Científico</td>
+        <td class="data">—</td>
+        <td class="docente">Prof. Esp. Ábner Calil</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="cronograma-box">
+    <div class="info-item">
+      <div class="info-icon">⏱️</div>
+      <div><div class="info-label">Carga Horária</div><div class="info-value">360 horas</div></div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">📅</div>
+      <div><div class="info-label">Período</div><div class="info-value">Julho/2026 — Abril/2027</div></div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">🎓</div>
+      <div><div class="info-label">Modalidade</div><div class="info-value">EAD — Aulas ao Vivo + Gravadas</div></div>
+    </div>
+    <div class="info-item">
+      <div class="info-icon">✅</div>
+      <div><div class="info-label">Certificação</div><div class="info-value">MEC — Reconhecida</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CORPO DOCENTE ========== -->
+<section class="section docentes" id="docentes">
+  <div class="section-title">
+    <div class="eyebrow">Autoridade Acadêmica</div>
+    <h2>Corpo Docente</h2>
+    <p>Professores com vasta experiência em gestão cultural, produção e educação.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <div class="docentes-grid">
+    <div class="docente-card">
+      <div class="docente-iniciais">AC</div>
+      <div class="docente-titulo">Prof. Esp.</div>
+      <h3>Ábner Calil</h3>
+      <div class="disciplinas">
+        <strong>Workshop de Abertura:</strong> Música, Cultura e Mercado: Gestão Estratégica na Produção Cultural<br><br>
+        <strong>Horas Complementares + Artigo Científico</strong><br><br>
+        Especialista em produção cultural e gestão de projetos artísticos. Coordena o acompanhamento acadêmico dos alunos durante o desenvolvimento do artigo científico de conclusão.
+      </div>
+    </div>
+    <div class="docente-card">
+      <div class="docente-iniciais">FS</div>
+      <div class="docente-titulo">Prof. Dr.</div>
+      <h3>Felipe Salles</h3>
+      <div class="disciplinas">
+        <strong>Módulo 1:</strong> Fundamentos da Gestão Cultural e Economia Criativa<br><br>
+        Doutor em área relacionada à gestão cultural e economia criativa. Apresenta os conceitos fundamentais da cultura como setor estratégico de desenvolvimento econômico e social, abordando políticas culturais e dinâmicas do mercado cultural contemporâneo.
+      </div>
+    </div>
+    <div class="docente-card">
+      <div class="docente-iniciais">AF</div>
+      <div class="docente-titulo">Prof. Dr.</div>
+      <h3>Alexandre Fritzen</h3>
+      <div class="disciplinas">
+        <strong>Módulo 2:</strong> Elaboração, Gestão e Captação de Recursos para Projetos Culturais<br>
+        <strong>Módulo 3:</strong> Produção Musical, Fonográfica e Organização de Eventos<br>
+        <strong>Módulo 8:</strong> Metodologia da Pesquisa e Trabalho de Conclusão<br><br>
+        Doutor com expertise em captação de recursos, produção musical e metodologia de pesquisa. Acompanha os alunos desde a elaboração de projetos até a produção do artigo científico.
+      </div>
+    </div>
+    <div class="docente-card">
+      <div class="docente-iniciais">LP</div>
+      <div class="docente-titulo">Prof. Dr.</div>
+      <h3>Lauro Pecktor</h3>
+      <div class="disciplinas">
+        <strong>Módulo 4:</strong> Marketing Cultural, Comunicação Digital e Empreendedorismo Criativo<br>
+        <strong>Módulo 5:</strong> Gestão Financeira, Legislação Cultural e Direitos Autorais<br>
+        <strong>Módulo 7:</strong> Educação, Inclusão e Projetos Socioculturais<br><br>
+        Doutor com atuação em marketing cultural, gestão financeira e projetos socioculturais. Aborda desde estratégias de comunicação digital até legislação e impacto social da cultura.
+      </div>
+    </div>
+    <div class="docente-card">
+      <div class="docente-iniciais">LR</div>
+      <div class="docente-titulo">Prof. Esp.</div>
+      <h3>Luiz Del Rey</h3>
+      <div class="disciplinas">
+        <strong>Módulo 6:</strong> Curadoria, Programação e Gestão de Espaços Culturais<br><br>
+        Especialista em curadoria e gestão de espaços culturais. Examina os processos de programação, mediação cultural e administração de teatros, centros culturais, museus e galerias.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DIFERENCIAIS ========== -->
+<section class="section" id="diferenciais">
+  <div class="section-title">
+    <div class="eyebrow">Por Que Escolher Este Curso</div>
+    <h2>Diferenciais da Formação</h2>
+    <p>Razões que tornam esta pós-graduação a melhor escolha para o seu desenvolvimento profissional.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <div class="diferenciais-grid">
+    <div class="diferencial-card">
+      <div class="dif-icon">🔥</div>
+      <h3>Aulas ao Vivo com Interação Prática</h3>
+      <p>Participe das aulas ao vivo com interação direta com os professores, tirando dúvidas e trocando experiências em tempo real.</p>
+    </div>
+    <div class="diferencial-card">
+      <div class="dif-icon">📹</div>
+      <h3>Aulas Gravadas Disponíveis 24h</h3>
+      <p>Acesse todo o conteúdo gravado na plataforma digital da FETES, com flexibilidade total para estudar no seu ritmo.</p>
+    </div>
+    <div class="diferencial-card">
+      <div class="dif-icon">🎯</div>
+      <h3>Formação Aplicada ao Mercado Cultural</h3>
+      <p>Conteúdo diretamente voltado para a prática profissional: editais, produção, captação e gestão de projetos reais.</p>
+    </div>
+    <div class="diferencial-card">
+      <div class="dif-icon">🏆</div>
+      <h3>Certificação Reconhecida pelo MEC</h3>
+      <p>Diploma com validade nacional, reconhecido pelo Ministério da Educação, garantindo credibilidade profissional.</p>
+    </div>
+    <div class="diferencial-card">
+      <div class="dif-icon">📄</div>
+      <h3>Conteúdo Voltado para Editais e Projetos</h3>
+      <p>Aprenda a estruturar, viabilizar e executar projetos culturais com foco em aprovação em editais e captação de recursos.</p>
+    </div>
+    <div class="diferencial-card">
+      <div class="dif-icon">📱</div>
+      <h3>Flexibilidade Total de Estudo</h3>
+      <p>Modalidade EAD com aulas ao vivo e gravadas, permitindo que você estude de qualquer lugar, no horário que preferir.</p>
+    </div>
+    <div class="diferencial-card">
+      <div class="dif-icon">🤝</div>
+      <h3>Networking com Profissionais da Área</h3>
+      <p>Conecte-se com outros gestores culturais, artistas e produtores durante as aulas ao vivo e nas atividades do curso.</p>
+    </div>
+    <div class="diferencial-card">
+      <div class="dif-icon">📊</div>
+      <h3>Metodologia Prática e Orientada a Resultados</h3>
+      <p>Cada módulo traz ferramentas, cases e metodologias que você aplica imediatamente no seu projeto cultural real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MERCADO DE ATUACAO ========== -->
+<section class="section mercado" id="mercado">
+  <div class="section-title">
+    <div class="eyebrow">Onde Você Pode Atuar</div>
+    <h2>Mercado de Atuação</h2>
+    <p>Oportunidades de carreira que se abrem após a formação.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <div class="mercado-grid">
+    <div class="mercado-card"><div class="icon">🎬</div><h4>Produtoras Culturais</h4></div>
+    <div class="mercado-card"><div class="icon">🏢</div><h4>ONGs e Institutos Culturais</h4></div>
+    <div class="mercado-card"><div class="icon">🏛️</div><h4>Prefeituras e Secretarias de Cultura</h4></div>
+    <div class="mercado-card"><div class="icon">🤝</div><h4>Projetos Sociais e Educacionais</h4></div>
+    <div class="mercado-card"><div class="icon">💡</div><h4>Economia Criativa</h4></div>
+    <div class="mercado-card"><div class="icon">🎭</div><h4>Eventos Culturais e Artísticos</h4></div>
+    <div class="mercado-card"><div class="icon">💰</div><h4>Captação de Recursos e Editais</h4></div>
+    <div class="mercado-card"><div class="icon">🎨</div><h4>Gestão de Espaços Culturais</h4></div>
+    <div class="mercado-card"><div class="icon">🚀</div><h4>Empresas do Setor Criativo</h4></div>
+  </div>
+</section>
+
+<!-- ========== PROVA SOCIAL ========== -->
+<section class="section" id="prova">
+  <div class="section-title">
+    <div class="eyebrow">Resultados Comprovados</div>
+    <h2>Prova Social</h2>
+    <p>Milhares de alunos já transformaram suas carreiras com a FETES · Polo Alpha.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <div class="prova-grid">
+    <div class="prova-card">
+      <div class="prova-icon">🎓</div>
+      <div class="prova-num">10.000+</div>
+      <div class="prova-label">Alunos Certificados</div>
+    </div>
+    <div class="prova-card">
+      <div class="prova-icon">🏆</div>
+      <div class="prova-num">MEC</div>
+      <div class="prova-label">Certificação Nacional</div>
+    </div>
+    <div class="prova-card">
+      <div class="prova-icon">⭐</div>
+      <div class="prova-num">4.9</div>
+      <div class="prova-label">Avaliação Média</div>
+    </div>
+    <div class="prova-card">
+      <div class="prova-icon">🌎</div>
+      <div class="prova-num">EAD</div>
+      <div class="prova-label">Acesso de Qualquer Lugar</div>
+    </div>
+  </div>
+  <div class="prova-destaque">
+    <div class="prova-icon">📲</div>
+    <h3>Depoimentos e Resultados Reais</h3>
+    <p>Veja o que nossos alunos dizem sobre a experiência de estudar na FETES · Polo Alpha.</p>
+    <a href="https://www.instagram.com/stories/highlights/18031168967084663/" target="_blank">Ver Depoimentos no Instagram →</a>
+  </div>
+</section>
+
+<!-- ========== INVESTIMENTO ========== -->
+<section class="section investimento" id="investimento">
+  <div class="section-title">
+    <div class="eyebrow">Condição Especial de Matrícula</div>
+    <h2>Investimento</h2>
+    <p>Escolha a melhor forma de pagamento para iniciar sua formação.</p>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <div class="investimento-cards">
+    <div class="invest-card">
+      <h3>Parcelamento</h3>
+      <div class="invest-preco">1 + 8x<span>de R$ 305,00</span></div>
+      <div class="invest-divider"></div>
+      <ul class="invest-list">
+        <li>Acesso a todas as disciplinas</li>
+        <li>Aulas ao vivo e gravadas</li>
+        <li>Certificação MEC</li>
+        <li>Horas complementares + artigo</li>
+        <li>Portal do Aluno FETES</li>
+      </ul>
+      <a href="https://wa.me/c/5511972425302" class="cta-btn" target="_blank">Quero Parcelar →</a>
+    </div>
+    <div class="invest-card destaque">
+      <div class="invest-badge">Melhor Opção</div>
+      <h3>À Vista</h3>
+      <div class="invest-preco">R$ 1.500,00<span>pagamento único</span></div>
+      <div class="invest-divider"></div>
+      <ul class="invest-list">
+        <li>Todos os benefícios do plano parcelado</li>
+        <li>Economia significativa</li>
+        <li>Acesso imediato ao conteúdo</li>
+        <li>Certificação MEC</li>
+        <li>Suporte acadêmico completo</li>
+      </ul>
+      <a href="https://wa.me/c/5511972425302" class="cta-btn" target="_blank">Quero Pagar à Vista →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section class="section cta-final" id="cta">
+  <div class="section-title">
+    <div class="eyebrow">Fechamento</div>
+    <h2>Torne-se um Gestor de Projetos Culturais</h2>
+    <div class="separator" style="margin-top:16px"></div>
+  </div>
+  <p class="cta-final-sub">Transforme ideias em projetos reais, aprenda a captar recursos, estruturar produções e atuar profissionalmente no mercado cultural e criativo. A sua formação começa agora.</p>
+  <div class="cta-buttons">
+    <a href="https://wa.me/c/5511972425302" class="cta-btn-large" target="_blank">💬 Falar no WhatsApp</a>
+    <a href="https://www.instagram.com/instituto__alpha" class="cta-btn-outline" target="_blank">📲 Instagram</a>
+  </div>
+  <div class="cta-urgencia">
+    <span class="dot"></span> ⚠️ INÍCIO IMEDIATO — VAGAS LIMITADAS
+  </div>
+  <div class="cta-contatos">
+    <div class="cta-contato-item">
+      <div class="icon">📧</div>
+      <div class="label">E-mail</div>
+      <div class="value"><a href="mailto:polo.alpha@fetes.edu.br">polo.alpha@fetes.edu.br</a></div>
+    </div>
+    <div class="cta-contato-item">
+      <div class="icon">🌐</div>
+      <div class="label">Site</div>
+      <div class="value"><a href="http://www.fetes.edu.br" target="_blank">www.fetes.edu.br</a></div>
+    </div>
+    <div class="cta-contato-item">
+      <div class="icon">📱</div>
+      <div class="label">Instagram</div>
+      <div class="value"><a href="https://www.instagram.com/instituto__alpha" target="_blank">@instituto__alpha</a></div>
+    </div>
+    <div class="cta-contato-item">
+      <div class="icon">💬</div>
+      <div class="label">WhatsApp</div>
+      <div class="value"><a href="https://wa.me/c/5511972425302" target="_blank">(11) 97242-5302</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  FETES · Polo Alpha — Pós-Graduação em Gestão de Projetos Culturais. Todos os direitos reservados.
+</footer>
+
+</body>
+</html>
